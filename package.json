@@ -1,0 +1,30 @@
+{
+  "name": "aoc",
+  "module": "index.ts",
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^24.10.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "scripts": {
+    "start": "bun run index.ts",
+    "start:2024": "bun run index2024.ts",
+    "start:2023": "bun run index2023.ts",
+    "start:2025": "bun run index2025.ts",
+    "start:watch": "bun --watch run index.ts",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "test:coverage": "bun test --coverage",
+    "tsc": "tsc"
+  },
+  "dependencies": {
+    "crypto": "^1.0.1",
+    "js-graph-algorithms": "^1.0.18",
+    "mathjs": "^14.2.0"
+  }
+}
