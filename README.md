@@ -41,12 +41,6 @@ bun ./index.ts
 bun run day1/puzzle1.ts
 ```
 
-## Progress
-
-Days 1-11: ✅ Complete  
-Day 12: ⚠️ Part 1 only  
-Day 10 uses Python Z3 solver.
-
 ## Notes
 
 - Day 10 needs Python setup (see above)
