@@ -7,9 +7,10 @@ async function solveMinimum(
   goals: number[]
 ): Promise<number | null> {
   return new Promise((resolve, reject) => {
-    // Use the venv Python interpreter
-    const pythonPath = path.join(__dirname, "../../venv/bin/python3");
-    const z3SolverPy = spawn(pythonPath, ["2025/day10/z3_solver.py"]);
+    // Use the venv Python interpreter (Windows path)
+    const pythonPath = path.join(__dirname, "../venv/Scripts/python.exe");
+    const scriptPath = path.join(__dirname, "z3_solver.py");
+    const z3SolverPy = spawn(pythonPath, [scriptPath]);
 
     let output = "";
     let error = "";

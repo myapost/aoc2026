@@ -2,10 +2,10 @@ import readFile from "utils/readFile";
 import isRangeOverlap from "utils/isRangeOverlap";
 const puzzle2 = async (file: string): Promise<number> => {
   const input = (await readFile(file, "string")) as string;
-  const [freshRangesStr] = input.split("\n\n");
+  const [freshRangesStr] = input.split(/\r?\n\r?\n/);
 
   const freshRanges = freshRangesStr
-    .split("\n")
+    .split(/\r?\n/)
     .map((line) => line.split("-").map((num) => parseInt(num.trim(), 10)));
 
   // Merge overlapping ranges

@@ -20,13 +20,13 @@ const readFile = async (
   }
 
   if (mode === "array") {
-    return fileData.trim().split("\n");
+    return fileData.trim().split(/\r?\n/);
   }
 
   if (mode === "2d") {
     return fileData
       .trim()
-      .split("\n")
+      .split(/\r?\n/)
       .map((line) => line.split(sep2d));
   }
 

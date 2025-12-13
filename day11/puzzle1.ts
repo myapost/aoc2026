@@ -59,8 +59,6 @@ const puzzle1 = async (file: string): Promise<number> => {
     return -1;
   }
 
-  console.log("Start node neighbors:", startNode);
-
   const paths = traverse(graph, YOU, OUT);
   return paths;
 };

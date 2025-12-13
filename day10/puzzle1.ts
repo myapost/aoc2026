@@ -58,9 +58,6 @@ const puzzle1 = async (file: string): Promise<number> => {
   let totalPresses = 0;
 
   for (const machine of machines) {
-    console.log("\n----Processing Machine----");
-    console.log("machine:", machine);
-
     const goalMatch = machine.match(/\[((?:\.|\#)+)\]/);
     const lightsGoal = goalMatch ? goalMatch[1] : null;
 
@@ -89,7 +86,6 @@ const puzzle1 = async (file: string): Promise<number> => {
     }
   }
 
-  console.log("Total presses:", totalPresses);
   return totalPresses;
 };
 

@@ -25,14 +25,14 @@ type Orientation = string[][][];
 
 const parsePresents = (input: string): Map<number, string[][]> => {
   const presents = new Map<number, string[][]>();
-  const presentRegex = /^(\d+):\n((?:[\#\.]+\n?)+)/gm;
+  const presentRegex = /^(\d+):\r?\n((?:[#.]+\r?\n?)+)/gm;
   let match;
 
   while ((match = presentRegex.exec(input)) !== null) {
     const id = parseInt(match[1]);
     const gridStr = match[2]
       .trim()
-      .split("\n")
+      .split(/\r?\n/)
       .filter((line) => line.trim());
 
     const grid = gridStr.map((line) => line.split(""));
@@ -470,9 +470,9 @@ const canFitAllShapesInRegion = (
     initialRemaining[idx] = quantity;
   }
 
-  console.log(`  Trying with ${region.width}x${region.height} grid...`);
+  // console.log(`  Trying with ${region.width}x${region.height} grid...`);
   const result = canPlaceRemainingShapes(new Set<string>(), initialRemaining);
-  console.log(`  Calls: ${calls}, Pruned: ${pruned}`);
+  // console.log(`  Calls: ${calls}, Pruned: ${pruned}`);
   return result;
 };
 
@@ -488,9 +488,9 @@ const puzzle1 = async (file: string): Promise<number> => {
 
     if (canFitAllShapesInRegion(presents, region)) {
       count++;
-      console.log("✓ Region fits");
+      // console.log("✓ Region fits");
     } else {
-      console.log("✗ Region does NOT fit");
+      // console.log("✗ Region does NOT fit");
     }
   }
 

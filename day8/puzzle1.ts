@@ -51,8 +51,6 @@ const puzzle1 = async (file: string): Promise<number> => {
     return distA - distB;
   });
 
-  console.log("sorted pointPairs", pointPairs);
-
   // Create a map of point to index for quick lookup
   const pointToIndex = new Map<string, number>();
   for (let i = 0; i < points.length; i++) {

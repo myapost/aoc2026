@@ -87,8 +87,6 @@ const puzzle2 = async (file: string): Promise<number> => {
     return -1;
   }
 
-  console.log("Start node neighbors:", startNode);
-
   return traverse(graph, YOU, OUT);
 };
 

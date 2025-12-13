@@ -3,13 +3,13 @@ import readFile from "utils/readFile";
 const puzzle1 = async (file: string): Promise<number> => {
   const input = (await readFile(file, "string")) as string;
 
-  const [freshRangesStr, idsStr] = input.split("\n\n");
+  const [freshRangesStr, idsStr] = input.split(/\r?\n\r?\n/);
 
   const freshRanges = freshRangesStr
-    .split("\n")
+    .split(/\r?\n/)
     .map((line) => line.split("-").map((num) => parseInt(num.trim(), 10)));
 
-  const ids = idsStr.split("\n").map((num) => parseInt(num.trim(), 10));
+  const ids = idsStr.split(/\r?\n/).map((num) => parseInt(num.trim(), 10));
 
   let countFreshIds = 0;
   for (const id of ids) {
