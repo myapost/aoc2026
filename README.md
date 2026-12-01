@@ -1,6 +1,6 @@
 # Advent of Code 2025
 
-My solutions for AoC 2025 using TypeScript and Python.
+My solutions for AoC 2026 using TypeScript and Python.
 
 ## Setup
 
