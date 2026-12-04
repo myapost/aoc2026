@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "bun",
+      "request": "launch",
+      "name": "Debug index.ts (Bun)",
+      "program": "${workspaceFolder}/index.ts",
+      "cwd": "${workspaceFolder}",
+      "runtimeArgs": ["--inspect-wait"]
+    },
+    {
+      "type": "bun",
+      "request": "launch",
+      "name": "Debug current file (Bun)",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "runtimeArgs": ["--inspect-wait"]
+    }
+  ]
+}

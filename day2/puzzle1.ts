@@ -1,59 +1,25 @@
 import readFile from "utils/readFile";
 
-const getRanges = (line: string): number[][] => {
-  return line.split(",").map((range) =>
-    range
-      .trim()
-      .split("-")
-      .map((val) => Number(val))
-  );
-};
+const PERIOD = "roygbv";
 
-// made only of some sequence of digits repeated twice.
-// So, 55 (5 twice), 6464 (64 twice), and 123123 (123 twice) would all be invalid IDs.
-const isValidId = (id: number) => {
-  const idStr = id.toString();
-  const len = idStr.length;
-
-  const isEven = len % 2 === 0;
-  if (!isEven) {
-    return true;
+const findDistance = (char: string, pos: number): number => {
+  for (let d = 1; d <= PERIOD.length; d++) {
+    if (PERIOD[(pos + d) % PERIOD.length] === char) {
+      return d;
+    }
   }
-
-  const halfLen = len / 2;
-  const firstHalf = idStr.slice(0, halfLen);
-  const secondHalf = idStr.slice(halfLen);
-
-  if (firstHalf === secondHalf) {
-    return false;
-  }
-
-  return true;
+  throw new Error(`invalid color: ${char}`);
 };
 
 const puzzle1 = async (file: string): Promise<number> => {
-  const input = (await readFile(file, "string")) as string;
+  const input = ((await readFile(file, "string")) as string).split("");
 
-  const ranges = getRanges(input);
-  const invalidIds: number[] = [];
+  let pos = 0;
 
-  for (const [from, to] of ranges) {
-    // console.log(
-    //   "Checking range:",
-    //   from,
-    //   "to",
-    //   to,
-    //   "invalid IDs so far:",
-    //   invalidIds
-    // );
-    for (let i = from; i <= to; i++) {
-      if (!isValidId(i)) {
-        invalidIds.push(i);
-      }
-    }
+  for (const char of input) {
+    pos += findDistance(char, pos);
   }
-
-  return invalidIds.reduce((acc, curr) => acc + curr, 0);
+  return pos;
 };
 
 export default puzzle1;

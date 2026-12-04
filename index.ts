@@ -1,8 +1,8 @@
 import benchmark from "utils/benchmark";
-import day1puzzle1 from "day1/puzzle1";
-import day1puzzle2 from "day1/puzzle2";
-// import day2puzzle1 from "day2/puzzle1";
-// import day2puzzle2 from "day2/puzzle2";
+// import day1puzzle1 from "day1/puzzle1";
+// import day1puzzle2 from "day1/puzzle2";
+import day2puzzle1 from "day2/puzzle1";
+import day2puzzle2 from "day2/puzzle2";
 // import day3puzzle1 from "day3/puzzle1";
 // import day3puzzle2 from "day3/puzzle2";
 // import day4puzzle1 from "day4/puzzle1";
@@ -29,8 +29,8 @@ import day1puzzle2 from "day1/puzzle2";
 const inputFileDay1Sample = "day1/inputSample.txt";
 const inputFileDay1 = "day1/input.txt";
 
-// const inputFileDay2Sample = "day2/inputSample.txt";
-// const inputFileDay2 = "day2/input.txt";
+const inputFileDay2Sample = "day2/inputSample.txt";
+const inputFileDay2 = "day2/input.txt";
 
 // const inputFileDay3Sample = "day3/inputSample.txt";
 // const inputFileDay3 = "day3/input.txt";
@@ -63,11 +63,11 @@ const inputFileDay1 = "day1/input.txt";
 // const inputFileDay12Sample = "day12/inputSample.txt";
 // const inputFileDay12 = "day12/input.txt";
 
-await benchmark("Day 1, Puzzle 1: ", () => day1puzzle1(inputFileDay1));
-await benchmark("Day 1, Puzzle 2: ", () => day1puzzle2(inputFileDay1));
+// await benchmark("Day 1, Puzzle 1: ", () => day1puzzle1(inputFileDay1));
+// await benchmark("Day 1, Puzzle 2: ", () => day1puzzle2(inputFileDay1));
 
 // await benchmark("Day 2, Puzzle 1: ", () => day2puzzle1(inputFileDay2));
-// await benchmark("Day 2, Puzzle 2: ", () => day2puzzle2(inputFileDay2));
+await benchmark("Day 2, Puzzle 2: ", () => day2puzzle2(inputFileDay2));
 
 // await benchmark("Day 3, Puzzle 1: ", () => day3puzzle1(inputFileDay3));
 // await benchmark("Day 3, Puzzle 2: ", () => day3puzzle2(inputFileDay3));
